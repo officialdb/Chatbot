@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Admin Panel — Student Enquiry Chat Box">
+  <title>Admin Panel — Student Enquiry Chat Box</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .admin-layout {
+      display: flex;
+      flex: 1;
+      overflow: hidden;
+    }
+
+    .admin-sidebar {
+      width: 280px;
+      background: var(--bg-white);
+      border-right: 1px solid var(--border-color);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .admin-sidebar .nav-item {
+      padding: 0.85rem 1.25rem;
+      cursor: pointer;
+      transition: var(--transition);
+      border-bottom: 1px solid #f0f0f0;
+      font-weight: 500;
+      color: var(--text-dark);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .admin-sidebar .nav-item:hover { background: #f5f7fa; }
+    .admin-sidebar .nav-item.active { background: #e8f0fe; border-left: 3px solid var(--primary-blue); color: var(--primary-blue); }
+
+    .admin-content {
+      flex: 1;
+      padding: 2rem;
+      overflow-y: auto;
+      background: var(--bg-light);
+    }
+
+    .admin-content h2 {
+      font-size: 1.3rem;
+      color: var(--primary-dark);
+      margin-bottom: 1.5rem;
+    }
+
+    .card {
+      background: var(--bg-white);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow);
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      animation: fadeInUp 0.3s ease;
+    }
+
+    .card h3 {
+      font-size: 1.1rem;
+      color: var(--primary-dark);
+      margin-bottom: 1rem;
+    }
+
+    .staff-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    .staff-table th {
+      text-align: left;
+      padding: 0.7rem 1rem;
+      background: var(--bg-light);
+      color: var(--text-medium);
+      font-weight: 600;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .staff-table td {
+      padding: 0.7rem 1rem;
+      border-bottom: 1px solid #f0f0f0;
+      color: var(--text-dark);
+    }
+
+    .staff-table tr:hover td {
+      background: #fafbfc;
+    }
+
+    .staff-table .badge-active {
+      background: #e8f5e9;
+      color: #2e7d32;
+      padding: 0.2rem 0.6rem;
+      border-radius: 10px;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    @media (max-width: 768px) {
+      .admin-layout { flex-direction: column; }
+      .admin-sidebar { width: 100%; flex-direction: row; overflow-x: auto; border-right: none; border-bottom: 1px solid var(--border-color); }
+      .admin-sidebar .nav-item { white-space: nowrap; border-bottom: none; }
+      .admin-content { padding: 1rem; }
+      .form-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="chat-app">
+    <!-- Header -->
+    <header class="chat-header">
+      <h1>Admin Panel</h1>
+      <div class="user-info">
+        <span>Welcome, <strong id="userName"></strong></span>
+        <button class="btn-logout" id="logoutBtn">Logout</button>
+      </div>
+    </header>
+
+    <div class="admin-layout">
+      <!-- Sidebar -->
+      <aside class="admin-sidebar">
+        <div class="nav-item active" data-panel="create-staff">👤 Create Staff</div>
+        <div class="nav-item" data-panel="staff-list">📋 Staff List</div>
+      </aside>
+
+      <!-- Content -->
+      <main class="admin-content">
+        <!-- Create Staff Panel -->
+        <div id="panel-create-staff">
+          <h2>Create Staff Account</h2>
+          <div class="card">
+            <div id="staffErrorMsg" class="error-message"></div>
+            <div id="staffSuccessMsg" class="success-message"></div>
+
+            <form id="createStaffForm">
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="staff_full_name">Full Name</label>
+                  <input type="text" id="staff_full_name" placeholder="Enter full name" required>
+                </div>
+                <div class="form-group">
+                  <label for="staff_username">Username</label>
+                  <input type="text" id="staff_username" placeholder="Choose a username" required>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="staff_email">Email</label>
+                  <input type="email" id="staff_email" placeholder="Enter email" required>
+                </div>
+                <div class="form-group">
+                  <label for="staff_password">Password</label>
+                  <input type="password" id="staff_password" placeholder="Create a password" required minlength="6">
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="staff_dept_id">Department</label>
+                <select id="staff_dept_id" required>
+                  <option value="">Loading departments...</option>
+                </select>
+              </div>
+
+              <button type="submit" class="btn-primary" id="createStaffBtn">Create Staff Account</button>
+            </form>
+          </div>
+        </div>
+
+        <!-- Staff List Panel -->
+        <div id="panel-staff-list" class="hidden">
+          <h2>All Staff Members</h2>
+          <div class="card">
+            <table class="staff-table">
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>Username</th>
+                  <th>Email</th>
+                  <th>Department</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="staffTableBody">
+                <tr><td colspan="5" style="text-align: center; color: #888; padding: 2rem;">Loading...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="js/admin.js"></script>
+</body>
+</html>

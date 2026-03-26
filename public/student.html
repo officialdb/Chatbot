@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Student Chat — Student Enquiry Chat Box">
+  <title>Student Chat — Student Enquiry Chat Box</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="chat-app">
+    <!-- Header -->
+    <header class="chat-header">
+      <h1>Student Enquiry Chat Box</h1>
+      <div class="user-info">
+        <span>Welcome, <strong id="userName"></strong></span>
+        <button class="btn-logout" id="logoutBtn">Logout</button>
+      </div>
+    </header>
+
+    <div class="student-layout">
+      <!-- New Enquiry Bar -->
+      <div class="new-enquiry-bar">
+        <div class="session-info" id="sessionInfo">
+          <span>No active session</span>
+        </div>
+        <button class="btn-new-enquiry" id="newEnquiryBtn">+ New Enquiry</button>
+      </div>
+
+      <!-- Chat Messages -->
+      <div class="chat-messages" id="chatMessages">
+        <div class="empty-state" id="emptyState">
+          <div class="icon">💬</div>
+          <p>No messages yet. Start a new enquiry to chat with a staff member.</p>
+        </div>
+      </div>
+
+      <!-- Typing Indicator -->
+      <div class="typing-indicator" id="typingIndicator">
+        <div class="typing-dots"><span></span><span></span><span></span></div>
+        <span id="typingName">Staff</span> is typing...
+      </div>
+
+      <!-- Loading Spinner -->
+      <div class="loading-spinner hidden" id="loadingSpinner">
+        <div class="spinner"></div>
+      </div>
+
+      <!-- Chat Input -->
+      <div class="chat-input-bar" id="chatInputBar">
+        <button class="btn-emoji" id="emojiBtn" title="Emoji">😊</button>
+        <textarea id="messageInput" placeholder="Type a message here" rows="1" autocomplete="off"></textarea>
+        <button class="btn-send" id="sendBtn" disabled>Send</button>
+      </div>
+
+      <!-- Emoji Picker -->
+      <div class="emoji-picker" id="emojiPicker">
+        <div class="emoji-grid" id="emojiGrid"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- New Enquiry Modal -->
+  <div class="modal-overlay" id="enquiryModal">
+    <div class="modal">
+      <h2>Start New Enquiry</h2>
+      <div class="form-group">
+        <label for="category">Select Category</label>
+        <select id="category">
+          <option value="">Choose a category</option>
+          <option value="Course Registration">Course Registration</option>
+          <option value="Examination">Examination</option>
+          <option value="Project">Project</option>
+          <option value="Results">Results</option>
+          <option value="General">General</option>
+        </select>
+      </div>
+      <button class="btn-primary" id="startEnquiryBtn">Start Enquiry</button>
+      <button class="btn-cancel" id="cancelEnquiryBtn">Cancel</button>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="js/student.js"></script>
+</body>
+</html>

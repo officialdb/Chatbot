@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Staff Dashboard — Student Enquiry Chat Box">
+  <title>Staff Dashboard — Student Enquiry Chat Box</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="chat-app">
+    <!-- Header -->
+    <header class="chat-header">
+      <h1>Staff Dashboard</h1>
+      <div class="user-info">
+        <span>Welcome, <strong id="userName"></strong></span>
+        <button class="btn-logout" id="logoutBtn">Logout</button>
+      </div>
+    </header>
+
+    <div class="staff-layout">
+      <!-- Left Sidebar -->
+      <aside class="sidebar">
+        <div class="sidebar-header">
+          <h2>Enquiries</h2>
+        </div>
+        <ul class="session-list" id="sessionList">
+          <!-- Sessions rendered by JS -->
+        </ul>
+      </aside>
+
+      <!-- Right Chat Panel -->
+      <main class="chat-panel">
+        <!-- Panel Header -->
+        <div class="panel-header hidden" id="panelHeader">
+          <div class="panel-info">
+            <h3 id="panelStudentName">—</h3>
+            <p id="panelCategory">—</p>
+          </div>
+          <button class="btn-resolve" id="resolveBtn">Resolve</button>
+        </div>
+
+        <!-- Chat Messages -->
+        <div class="chat-messages" id="chatMessages">
+          <div class="empty-state" id="emptyState">
+            <div class="icon">📋</div>
+            <p>Select an enquiry from the sidebar to start responding.</p>
+          </div>
+        </div>
+
+        <!-- Typing Indicator -->
+        <div class="typing-indicator" id="typingIndicator">
+          <div class="typing-dots"><span></span><span></span><span></span></div>
+          <span id="typingName">Student</span> is typing...
+        </div>
+
+        <!-- Loading Spinner -->
+        <div class="loading-spinner hidden" id="loadingSpinner">
+          <div class="spinner"></div>
+        </div>
+
+        <!-- Chat Input -->
+        <div class="chat-input-bar hidden" id="chatInputBar">
+          <button class="btn-emoji" id="emojiBtn" title="Emoji">😊</button>
+          <textarea id="messageInput" placeholder="Type a message here" rows="1" autocomplete="off"></textarea>
+          <button class="btn-send" id="sendBtn" disabled>Send</button>
+        </div>
+
+        <!-- Emoji Picker -->
+        <div class="emoji-picker" id="emojiPicker">
+          <div class="emoji-grid" id="emojiGrid"></div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="js/staff.js"></script>
+</body>
+</html>
