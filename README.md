@@ -26,22 +26,26 @@ A real-time, bidirectional chat application designed for students and staff at F
 2. **MySQL** installed and running (e.g., via XAMPP, WAMP, or MySQL Workbench).
 
 ### 1. Database Setup
-1. Start your local MySQL server.
+1. Start your local MySQL server (e.g., start MySQL from the XAMPP Control Panel).
 2. Import the provided schema file to automatically create the database, tables, and seed accounts.
-   - Using command line: 
+   - **Using command line:** 
      ```bash
+     # If you have no password (default for XAMPP):
+     mysql -u root < database/schema.sql
+     
+     # If you have a root password:
      mysql -u root -p < database/schema.sql
      ```
-   - *Or* open `database/schema.sql` in your SQL client (like phpMyAdmin or Workbench) and run the full script.
+   - **Using phpMyAdmin (XAMPP):** Go to `http://localhost/phpmyadmin`, click "Import", choose the `database/schema.sql` file, and click "Import" / "Go".
 
 ### 2. Configure Environment Variables
-1. Ensure the `server/.env` file exists.
-2. Verify the MySQL credentials match your local setup. If your MySQL root user has a password, add it here:
+1. Create a new file named `.env` inside the `server/` directory (the path should be `server/.env`).
+2. Add the following configuration. If you are using XAMPP, the MySQL root password is empty by default:
 ```env
 PORT=3000
 DB_HOST=localhost
 DB_USER=root
-DB_PASSWORD=your_mysql_password_here
+DB_PASSWORD=
 DB_NAME=chatbox_db
 JWT_SECRET=chatbox_super_secret_key_2024
 JWT_EXPIRES_IN=8h
